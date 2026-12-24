@@ -38,6 +38,23 @@
       font-weight: 900;
       font-style: normal;
     }
+    @import url('https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght,ROND@1..144,-10..0,25..151,1..1000,0..100&display=swap');    @font-face {
+      font-family: "Wolpe Fanfare";
+      src: url('https://cdn.jsdelivr.net/gh/quan13dash/Random-things-quan13dash@main/Fonts/Wolpe-FanFare/WolpeFanFare-Regular.otf') format("opentype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Wolpe Fanfare";
+      src: url('https://cdn.jsdelivr.net/gh/quan13dash/Random-things-quan13dash@main/Fonts/Wolpe-FanFare/WolpeFanFare-Bold.otf') format("opentype");
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Wolpe Fanfare";
+      src: url('https://cdn.jsdelivr.net/gh/quan13dash/Random-things-quan13dash@main/Fonts/Wolpe-FanFare/WolpeFanFare-Black.ttf') format("truetype");
+      font-weight: 900;
+      font-style: normal;
   </style>
   <style>
 * {
@@ -69,7 +86,6 @@
       gap: 8px;
     }
 
-    /* Header */
     .top-bar {
       height: 40px;
       display: flex;
@@ -110,7 +126,6 @@
       font-stretch: 112.5%;
     }
 
-    /* Main Area */
     .main-area {
       flex: 1;
       display: flex;
@@ -119,7 +134,6 @@
       min-height: 0;
     }
 
-    /* Upper Row: Top 3 Panel (cố định, không resize) + Top 4-7 Column */
     .upper-row {
       height: 400px;
       display: flex;
@@ -134,7 +148,7 @@
   height: 400px;
   display: flex;
   align-items: stretch;
-  background: rgba(12, 18, 26, 0.72);
+  background: rgba(12, 18, 26, 0.5);
   border: 1px solid rgba(74, 222, 128, 0.25);
   border-radius: 14px;
   padding: 8px;
@@ -146,7 +160,7 @@
   .card-first {
       width: 55%;
       min-width: 360px;
-      background: linear-gradient(180deg, rgba(16, 68, 46, 0.94), rgba(13, 36, 29, 0.95));
+      background: linear-gradient(180deg, rgba(16, 68, 46, 0.75), rgba(13, 36, 29, 0.75));
       border: 1px solid rgba(74, 222, 128, 0.45);
       box-shadow: 0 0 24px rgba(34, 197, 94, 0.16);
       border-radius: 12px;
@@ -178,8 +192,8 @@
     }
 
     .first-name {
-      font-family: "Helvetica Neue", sans-serif;
-      font-size: 40px;
+      font-family: "Wolpe Fanfare", sans-serif;
+      font-size: 44px;
       font-weight: 700;
       line-height: 1.05;
       color: #ecfdf5;
@@ -237,16 +251,25 @@
   width: 24px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   flex-shrink: 0;
 }
 
 .gap-1-2-zone {
   flex: 1;
-  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 0;
+}
+
+.gap-mid-spacer {
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.gap-3-spacer {
+  flex: 1;
   min-height: 0;
 }
 
@@ -308,8 +331,8 @@
     }
 
     .runner-name {
-      font-family: "Helvetica Neue", sans-serif;
-      font-size: 27px;
+      font-family: "Wolpe Fanfare", sans-serif;
+      font-size: 28px;
       font-weight: 700;
       line-height: 1.05;
       white-space: nowrap;
@@ -373,7 +396,6 @@
   z-index: 3;
 }
 
-/* Bỏ translateX bị lệch và căn thẳng giữa khe #2 và #3 */
 .h-gap-pill {
   font-family: "Google Sans Flex", sans-serif;
   font-stretch: 125%;
@@ -419,7 +441,6 @@
       opacity: 0.45;
     }
 
-    /* Top 4-7 Column + Gap chỉ có số */
     .top47-col {
       flex: 1;
       display: flex;
@@ -478,9 +499,13 @@
       color: #94a3b8;
     }
 
+    .top47-meta span:first-child {
+      font-stretch: 150%;
+    }
+
     .top47-name {
-      font-family: "Helvetica Neue", sans-serif;
-      font-size: 20px;
+      font-family: "Wolpe Fanfare", sans-serif;
+      font-size: 24px;
       font-weight: 700;
       line-height: 1.02;
       color: #f8fafc;
@@ -498,7 +523,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Images */
     .item-img {
       display: block;
       object-fit: cover;
@@ -524,155 +548,88 @@
       height: 54px;
     }
 
-    /* Grids Section */
-    .grids-section {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      min-height: 0;
-    }
+.grids-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.grid-8x4 {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 6px;
+  background: rgba(13, 19, 28, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  padding: 7px;
+  min-height: 0;
+}
 
-    /* Grid 1: 7x4 (7 cột x 4 hàng = 28 ô) */
-    .grid-7x4 {
-      flex: 1;
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      grid-template-rows: repeat(4, 1fr);
-      gap: 6px;
-      background: rgba(13, 19, 28, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 12px;
-      padding: 7px;
-      min-height: 0;
-    }
+.cell-8x4 {
+  background: rgba(23, 32, 46, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 4px 7px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
 
-    .cell-7x4 {
-      background: rgba(23, 32, 46, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 8px;
-      padding: 4px 7px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      min-width: 0;
-      min-height: 0;
-      overflow: hidden;
-    }
+.cell-8x4.empty {
+  background: rgba(23, 32, 46, 0.25);
+  border-color: rgba(255, 255, 255, 0.02);
+}
 
-    .cell-7x4.empty {
-      background: rgba(23, 32, 46, 0.25);
-      border-color: rgba(255, 255, 255, 0.02);
-    }
+.img-8x4 {
+  width: 64px;
+  height: 64px;
+  border-radius: 6px;
+}
 
-    .img-7x4 {
-      width: 38px;
-      height: 38px;
-      border-radius: 6px;
-    }
+.cell-8x4-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.06;
+}
 
-    .cell-7x4-text {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      line-height: 1.05;
-    }
+.cell-8x4-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Google Sans Flex", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: #94a3b8;
+}
 
-    .cell-7x4-top {
-      display: flex;
-      justify-content: space-between;
-      font-family: "Google Sans Flex", sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      color: #94a3b8;
-    }
+.cell-8x4-top span:first-child {
+  font-stretch: 150%;
+}
 
-    .cell-7x4-name {
-      font-family: "Helvetica Neue", sans-serif;
-      font-size: 17px;
-      font-weight: 500;
-      color: #f1f5f9;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+.cell-8x4-name {
+  font-family: "Wolpe Fanfare", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #f1f5f9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
-    .cell-7x4-votes {
-      font-family: "Helvetica Neue", sans-serif;
-      font-size: 16px;
-      font-weight: 900;
-      color: #cbd5e1;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .grid-4x1 {
-      height: 82px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: 1fr;
-      gap: 8px;
-      background: rgba(52, 16, 26, 0.65);
-      border: 1px solid rgba(251, 113, 133, 0.28);
-      border-radius: 12px;
-      padding: 6px 8px;
-      flex-shrink: 0;
-    }
-
-    .cell-4x1 {
-      background: rgba(28, 17, 25, 0.92);
-      border: 1px solid rgba(251, 113, 133, 0.22);
-      border-radius: 8px;
-      padding: 5px 10px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .img-4x1 {
-      width: 52px;
-      height: 52px;
-    }
-
-    .cell-4x1-info {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 1px;
-    }
-
-    .cell-4x1-top {
-      display: flex;
-      justify-content: space-between;
-      font-family: "Google Sans Flex", sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fda4af;
-    }
-
-    .cell-4x1-name {
-      font-family: "Helvetica Neue", sans-serif;
-      font-size: 20px;
-      font-weight: 700;
-      line-height: 1.02;
-      color: #fff1f2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .cell-4x1-votes {
-      font-family: "Helvetica Neue", sans-serif;
-      font-size: 21px;
-      font-weight: 900;
-      line-height: 1.02;
-      color: #fb7185;
-      font-variant-numeric: tabular-nums;
-    }
+.cell-8x4-votes {
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  color: #cbd5e1;
+  font-variant-numeric: tabular-nums;
+}
 
 .footer-bar {
   font-family: "Google Sans Flex", sans-serif;
@@ -723,8 +680,9 @@
   <div class="gap-1-2-zone">
     <span class="v-gap-pill" id="v-gap">0</span>
   </div>
+  <div class="gap-mid-spacer"></div>
+  <div class="gap-3-spacer"></div>
 </div>
-
 <div class="top23-col">
         <article class="card-runner" id="slot-2"></article>
 
@@ -748,8 +706,7 @@
       </section>
 
       <section class="grids-section">
-        <div class="grid-7x4" id="grid-7x4"></div>
-        <div class="grid-4x1" id="grid-4x1"></div>
+        <div class="grid-8x4" id="grid-8x4"></div>
       </section>
     </main>
 
@@ -760,9 +717,6 @@
   </div>
 
   <script>
-    // =====================================================
-    // CẤU HÌNH DÙNG /entries LÀM DANH SÁCH ID ĐỘNG
-    // =====================================================
     const BASE_JSON_URL = "https://idfb2commentapi.quan13dash.workers.dev";
     const FETCH_INTERVAL_SEC = 60;
     const MAX_CHART_POINTS = 60;
@@ -953,46 +907,29 @@
       setGapValue("gap-5-6", (top4to7[1]?.votes ?? 0) - (top4to7[2]?.votes ?? 0), false);
       setGapValue("gap-6-7", (top4to7[2]?.votes ?? 0) - (top4to7[3]?.votes ?? 0), false);
 
-      const total7x4Cells = 7 * 4;
-      document.getElementById("grid-7x4").innerHTML = Array.from({ length: total7x4Cells }, (_, idx) => {
-        const item = grid1Items[idx];
+const grid8x4Items = sorted.slice(7);
+      const total8x4Cells = 8 * 4;
+
+      document.getElementById("grid-8x4").innerHTML = Array.from({ length: total8x4Cells }, (_, idx) => {
+        const item = grid8x4Items[idx];
         if (!item) {
-          return `<div class="cell-7x4 empty"></div>`;
+          return `<div class="cell-8x4 empty"></div>`;
         }
         const rank = idx + 8;
         return `
-          <div class="cell-7x4" id="grid1-slot-${rank}">
-            <img class="item-img img-7x4" src="${escapeHtml(item.image)}" alt="" />
-            <div class="cell-7x4-text">
-              <div class="cell-7x4-top">
+          <div class="cell-8x4" id="grid-slot-${rank}">
+            <img class="item-img img-8x4" src="${escapeHtml(item.image)}" alt="" />
+            <div class="cell-8x4-text">
+              <div class="cell-8x4-top">
                 <span>#${rank}</span>
                 <span>${escapeHtml(item.bracket)}</span>
               </div>
-              <div class="cell-7x4-name">${escapeHtml(item.name)}</div>
-              <div class="cell-7x4-votes">${formatVotes(item.votes)}</div>
+              <div class="cell-8x4-name">${escapeHtml(item.name)}</div>
+              <div class="cell-8x4-votes">${formatVotes(item.votes)}</div>
             </div>
           </div>
         `;
       }).join("");
-
-      document.getElementById("grid-4x1").innerHTML = fewest4
-        .map((item, idx) => {
-          const rankFromBottom = idx + 1;
-          return `
-            <div class="cell-4x1" id="grid2-slot-${rankFromBottom}">
-              <img class="item-img img-4x1" src="${escapeHtml(item.image)}" alt="" />
-              <div class="cell-4x1-info">
-                <div class="cell-4x1-top">
-                  <span>LOWEST #${rankFromBottom}</span>
-                  <span>Bracket: ${escapeHtml(item.bracket)}</span>
-                </div>
-                <div class="cell-4x1-name">${escapeHtml(item.name)}</div>
-                <div class="cell-4x1-votes">${formatVotes(item.votes)}</div>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
 
       const totalVotes = sorted.reduce((sum, item) => sum + Number(item.votes || 0), 0);
       document.getElementById("footer-bar").textContent =
